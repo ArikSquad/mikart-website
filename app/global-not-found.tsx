@@ -72,7 +72,7 @@ export default function NotFound() {
     return (
         <html lang="en" className={jetbrainsMono.variable} suppressHydrationWarning>
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+                <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
                     <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
                         <div className="absolute inset-0 overflow-hidden">
                             <motion.div

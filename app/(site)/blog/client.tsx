@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { BookOpen } from 'lucide-react'
 import { useQuery } from 'convex/react'
 import type { Doc } from '@/convex/_generated/dataModel'
 import { api } from '@/convex/_generated/api'
 import { formatDate } from '@/lib/utils'
 import { BlogHeader } from './blog-header'
+import { BlogListLoading } from './blog-list-loading'
 import { normalizePlateContent } from '@/lib/plate-content'
 
 function findImage(value: unknown): string | undefined {
@@ -23,40 +23,24 @@ function findImage(value: unknown): string | undefined {
     }
 }
 
-function PostCard({ post, featured = false }: { post: Doc<'posts'>; featured?: boolean }) {
+function PostCard({ post }: { post: Doc<'posts'> }) {
     const image = findImage(normalizePlateContent(post.content))
+    const published = new Date(post.createdAt).toISOString()
     return (
-        <Link
-            href={`/blog/${post.slug}`}
-            className={`blog-card${featured ? ' blog-featured' : ''}`}
-            transitionTypes={['nav-forward']}
-        >
-            <article>
-                <div className={`blog-card-art${image ? '' : ' blog-card-placeholder'}`}>
-                    {image ? (
-                        // Content images are hosted by the editor's upload providers.
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={image} alt="" loading={featured ? 'eager' : 'lazy'} />
-                    ) : (
-                        <>
-                            <span className="blog-cover-wordmark" aria-hidden="true">
-                                mikart<span>journal</span>
-                            </span>
-                        </>
-                    )}
-                </div>
+        <article>
+            <Link href={`/blog/${post.slug}`} className="blog-card" transitionTypes={['nav-forward']}>
                 <div className="blog-card-copy">
-                    {featured && <span className="blog-eyebrow">Featured article</span>}
+                    <time dateTime={published}>{formatDate(published)}</time>
                     <h2>{post.title}</h2>
                     {post.description && <p>{post.description}</p>}
-                    <div className="blog-card-meta">
-                        <time dateTime={new Date(post.createdAt).toISOString()}>
-                            {formatDate(new Date(post.createdAt).toISOString())}
-                        </time>
-                    </div>
                 </div>
-            </article>
-        </Link>
+                {image && (
+                    // Content images are hosted by the editor's upload providers.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={image} alt="" loading="lazy" className="blog-card-art" />
+                )}
+            </Link>
+        </article>
     )
 }
 
@@ -64,53 +48,30 @@ export default function BlogPage() {
     const posts = useQuery(api.posts.listPublished)
     return (
         <div className="blog-shell">
-            <BlogHeader />
-            <main id="main">
-                <header className="blog-intro blog-container">
-                    <h1>Blog</h1>
-                </header>
+            <BlogHeader index />
+            <main id="main" className="blog-container">
+                <h1 className="blog-title">Blog</h1>
                 {posts === undefined ? (
-                    <div className="blog-loading blog-container" aria-busy="true" aria-label="Loading articles">
-                        <div className="blog-skeleton blog-skeleton-featured" />
-                        <div className="blog-grid">
-                            {[0, 1, 2].map((i) => (
-                                <div className="blog-skeleton" key={i} />
-                            ))}
-                        </div>
-                    </div>
+                    <BlogListLoading />
                 ) : posts.length ? (
-                    <>
-                        <section className="blog-feature-section" aria-label="Featured article">
-                            <div className="blog-container">
-                                <PostCard post={posts[0]} featured />
-                            </div>
-                        </section>
-                        {posts.length > 1 && (
-                            <section className="blog-more blog-container" aria-labelledby="more-articles">
-                                <h2 id="more-articles">More articles</h2>
-                                <div className="blog-grid">
-                                    {posts.slice(1).map((post) => (
-                                        <PostCard post={post} key={post._id} />
-                                    ))}
-                                </div>
-                            </section>
-                        )}
-                    </>
+                    <ul className="blog-list">
+                        {posts.map((post) => (
+                            <li key={post._id}>
+                                <PostCard post={post} />
+                            </li>
+                        ))}
+                    </ul>
                 ) : (
-                    <section className="blog-empty blog-container">
-                        <BookOpen size={32} aria-hidden="true" />
-                        <h2>A little quiet here, for now.</h2>
-                        <p>New articles are on the way. Check back soon.</p>
-                        <Link href="/">
-                            Back to MikArt <span aria-hidden="true">↗</span>
-                        </Link>
-                    </section>
+                    <p className="blog-empty">No articles published yet.</p>
                 )}
-                <footer className="blog-footer blog-container">
-                    <span>MikArt & ArikSquad</span>
-                    <Link href="https://github.com/ArikSquad">Find us on GitHub ↗</Link>
-                </footer>
             </main>
+            <footer className="blog-footer blog-container">
+                <Link href="/">MikArt Europe</Link>
+                <div className="flex flex-wrap gap-x-5">
+                    <a href="mailto:ariksquad@mikart.eu">Contact</a>
+                    <Link href="https://github.com/ArikSquad">GitHub</Link>
+                </div>
+            </footer>
         </div>
     )
 }

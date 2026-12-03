@@ -5,8 +5,7 @@ import { useParams } from 'next/navigation'
 import { useQuery, useMutation } from 'convex/react'
 import { useUser } from '@clerk/nextjs'
 import { api } from '@/convex/_generated/api'
-import { MainNav } from '@/components/taxomony/main-nav'
-import { mainNavItems } from '@/lib/navigation'
+import { SiteHeader } from '@/components/site-header'
 import { Card, CardContent } from '@/components/ui/card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
@@ -19,22 +18,6 @@ import { useState, useEffect } from 'react'
 import { ChevronLeft, FileText, CalendarDays, Globe, ExternalLink, Clock, Pencil, Save, X, Loader2 } from 'lucide-react'
 import { SiGithub, SiX } from '@icons-pack/react-simple-icons'
 import { cn, formatDate } from '@/lib/utils'
-
-function ProfileHeader() {
-    return (
-        <header
-            className="fixed top-0 left-0 right-0 z-50 bg-background/40 backdrop-blur-xl border-b border-border/10 shadow-sm"
-            style={{ viewTransitionName: 'site-header' }}
-        >
-            <div className="absolute inset-0 bg-linear-to-r from-background/80 via-background/60 to-background/80" />
-            <div className="mx-auto max-w-7xl px-4 relative z-10">
-                <div className="flex h-20 items-center justify-between py-6">
-                    <MainNav items={mainNavItems} />
-                </div>
-            </div>
-        </header>
-    )
-}
 
 type ProfilePageProps = {
     userId: string
@@ -92,8 +75,8 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
     if (profile === null) {
         return (
             <div className="bg-background min-h-screen">
-                <ProfileHeader />
-                <div className="mx-auto max-w-4xl px-4 pt-28">
+                <SiteHeader />
+                <div className="mx-auto max-w-4xl px-4 pt-8">
                     <div className="text-center py-16">
                         <h1 className="text-2xl font-bold mb-2">User Not Found</h1>
                         <p className="text-muted-foreground mb-6">
@@ -127,13 +110,13 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
 
     return (
         <div className="bg-background min-h-screen">
-            <ProfileHeader />
+            <SiteHeader />
 
             <div className="relative overflow-hidden border-b border-border/40">
                 <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-primary/10" />
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
 
-                <div className="mx-auto max-w-4xl px-4 pt-28 pb-12 relative">
+                <div className="mx-auto max-w-4xl px-4 pt-8 pb-12 relative">
                     <Link
                         href="/blog"
                         transitionTypes={['nav-back']}
@@ -368,11 +351,11 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
 function ProfilePageSkeleton() {
     return (
         <div className="bg-background min-h-screen">
-            <ProfileHeader />
+            <SiteHeader />
 
             <div className="relative overflow-hidden border-b border-border/40">
                 <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-primary/10" />
-                <div className="mx-auto max-w-4xl px-4 pt-28 pb-12 relative">
+                <div className="mx-auto max-w-4xl px-4 pt-8 pb-12 relative">
                     <Skeleton className="h-8 w-32 mb-8" />
                     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
                         <Skeleton className="h-28 w-28 rounded-full" />

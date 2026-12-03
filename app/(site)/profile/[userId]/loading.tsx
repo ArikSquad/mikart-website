@@ -1,8 +1,10 @@
+import { SiteHeader } from '@/components/site-header'
+
 export default function ProfileLoading() {
     return (
         <div className="min-h-screen bg-background" aria-busy="true" aria-label="Loading profile">
-            <div className="h-20 border-b border-border/40 bg-background/70" />
-            <div className="mx-auto max-w-4xl px-4 pt-28 pb-12">
+            <SiteHeader />
+            <div className="mx-auto max-w-4xl px-4 pt-8 pb-12">
                 <div className="h-8 w-32 animate-pulse rounded-lg bg-muted" />
                 <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
                     <div className="size-28 animate-pulse rounded-full bg-muted" />

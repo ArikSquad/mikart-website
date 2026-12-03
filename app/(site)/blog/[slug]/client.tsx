@@ -143,12 +143,12 @@ function PostPageSkeleton() {
         <main className="blog-shell blog-post">
             <BlogHeader />
             <div className="mx-auto w-full max-w-[808px] px-5 sm:px-8" aria-busy="true" aria-label="Loading blog post">
-                <div className="mt-8 h-4 w-24 animate-pulse rounded bg-[#142338] sm:mt-12" />
+                <div className="mt-8 h-4 w-24 animate-pulse rounded bg-(--muted) sm:mt-12" />
                 <div className="pt-14 pb-12 sm:pt-24 sm:pb-20">
-                    <div className="h-48 animate-pulse rounded-2xl bg-[#142338]" />
+                    <div className="h-48 animate-pulse rounded-2xl bg-(--muted)" />
                 </div>
                 <div className="pt-6 pb-24">
-                    <div className="h-80 animate-pulse rounded-2xl bg-[#142338]" />
+                    <div className="h-80 animate-pulse rounded-2xl bg-(--muted)" />
                 </div>
             </div>
         </main>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 
-export function CopyAddress({ compact = false }: { compact?: boolean }) {
+export function CopyAddress() {
     const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle')
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
     useEffect(
@@ -25,9 +25,9 @@ export function CopyAddress({ compact = false }: { compact?: boolean }) {
     }
 
     return (
-        <div className={compact ? 'copy-wrap compact' : 'copy-wrap'}>
+        <div className="copy-wrap">
             <button className="server-button" onClick={copy} aria-label="Copy server address play.mikart.eu">
-                <span>{status === 'copied' ? 'ADDRESS COPIED' : compact ? 'COPY SERVER IP' : 'PLAY.MIKART.EU'}</span>
+                <span>{status === 'copied' ? 'Address copied' : 'play.mikart.eu'}</span>
                 {status === 'copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
             </button>
             <span className="copy-feedback" role="status">

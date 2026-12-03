@@ -35,10 +35,7 @@ interface RootLayoutProps {
 }
 
 export const viewport: Viewport = {
-    themeColor: [
-        { media: '(prefers-color-scheme: light)', color: 'white' },
-        { media: '(prefers-color-scheme: dark)', color: 'black' }
-    ]
+    themeColor: '#0c0d0b'
 }
 
 export const metadata: Metadata = m
@@ -49,7 +46,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <body
                 className={`${inter.variable} ${geistSans.variable} ${geistMono.variable} ${editorialSerif.variable} antialiased`}
             >
-                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+                <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
                     <ClerkProvider>
                         <ConvexClientProvider>
                             <TooltipProvider>{children}</TooltipProvider>
